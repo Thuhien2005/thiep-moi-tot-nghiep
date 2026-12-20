@@ -17,7 +17,7 @@ window.GRAD_CONFIG = {
     // Logo trường UTH (đã xóa nền đen)
     uthLogo: "images/uth-logo.png",
     // Ảnh chân dung của Hiền ở mục "01 / NHÂN VẬT CHÍNH"
-    avatarPhoto: "images/anh TH.jpg"
+    avatarPhoto: "images/th.webp"
   },
 
   // Nhà tài trợ kim cương (Gia đình của Hiền)

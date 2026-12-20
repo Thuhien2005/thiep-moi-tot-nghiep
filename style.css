@@ -1667,6 +1667,12 @@ a {
   object-position: 50% 42%;
 }
 
+.portrait-frame img[src="images/th.webp"] {
+  object-position: center bottom;
+  transform: scale(1.69);
+  transform-origin: 53% bottom;
+}
+
 .portrait-art {
   text-align: center;
   padding: 24px;
