@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng Dẫn Sử Dụng Website Thiệp Mời Tốt Nghiệp — Trần Thị Thu Hiền</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1B3554;
+      --muted: #526D8A;
+      --sky: #EBF5FF;
+      --sky-border: #B8DDF8;
+      --butter: #FFFBEB;
+      --butter-border: #F5D576;
+      --accent: #2D669D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+      background: linear-gradient(180deg, #F3F9FF 0%, #FFFDF7 55%, #F2F8FF 100%);
+      padding: 28px 16px 64px;
+    }
+    .doc {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1.5px solid var(--sky-border);
+      box-shadow: 0 24px 60px -22px rgba(27, 53, 84, 0.14);
+      padding: clamp(24px, 5vw, 52px);
+    }
+    .doc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1.5px solid var(--sky);
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--sky);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .print-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--sky-border);
+      background: linear-gradient(135deg, #275E91 0%, #4385BF 100%);
+      color: #FFFFFF;
+      font: 600 13.5px 'Be Vietnam Pro', sans-serif;
+      cursor: pointer;
+    }
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .quick-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--sky);
+      border: 1px solid var(--sky-border);
+    }
+    .quick-box.warm {
+      background: var(--butter);
+      border-color: var(--butter-border);
+    }
+    .quick-box small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .quick-box a {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13.5px;
+      word-break: break-all;
+      text-decoration: none;
+    }
+    .quick-box a:hover { text-decoration: underline; }
+    section {
+      margin-bottom: 32px;
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--sky);
+      color: var(--ink);
+    }
+    .step-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    ol, ul {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 8px; }
+    .callout {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--butter);
+      border: 1px solid var(--butter-border);
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    .callout.info {
+      background: var(--sky);
+      border-color: var(--sky-border);
+    }
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13px;
+      background: #F1F6FB;
+      border: 1px solid #DCEAF7;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #164470;
+    }
+    pre {
+      margin: 10px 0 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #18324F;
+      color: #F3F8FF;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    pre code {
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid #DCEAF7;
+    }
+    th {
+      background: var(--sky);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #FCFDFE;
+    }
+    .doc-footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--sky);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .doc { box-shadow: none; border: 0; padding: 12px; }
+      .print-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="doc">
+    <header class="doc-header">
+      <div>
+        <span class="kicker">HƯỚNG DẪN SỬ DỤNG CHO NGƯỜI MỚI</span>
+        <h1>Website Thiệp Mời Tốt Nghiệp</h1>
+        <p class="subtitle">Trần Thị Thu Hiền · Hệ thống thông tin quản lý · Đại học Giao thông vận tải TP.HCM (UTH) · 27/12/2026</p>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">🖨️ In / Lưu PDF</button>
+    </header>
+
+    <div class="quick-links">
+      <div class="quick-box">
+        <small>Website thiệp chính</small>
+        <a href="https://thuhien2005.github.io/" target="_blank" rel="noopener">https://thuhien2005.github.io/</a>
+      </div>
+      <div class="quick-box warm">
+        <small>Công cụ tạo link mời theo tên</small>
+        <a href="https://thuhien2005.github.io/tao-link-moi.html" target="_blank" rel="noopener">https://thuhien2005.github.io/tao-link-moi.html</a>
+      </div>
+      <div class="quick-box">
+        <small>Kho lưu trữ GitHub</small>
+        <a href="https://github.com/Thuhien2005/Thuhien2005.github.io" target="_blank" rel="noopener">github.com/Thuhien2005/Thuhien2005.github.io</a>
+      </div>
+    </div>
+
+    <section>
+      <h2><span class="step-badge">1</span> Cài chỗ lưu lời chúc &amp; xác nhận tham dự (làm 1 lần duy nhất)</h2>
+      <div class="callout info">
+        💡 Để mọi lời chúc và xác nhận tham dự từ điện thoại khách mời tự động gom về một bảng tính cho bạn đọc, hãy kết nối với <strong>Google Sheets</strong> (miễn phí 100%).
+      </div>
+      <ol>
+        <li>Mở trình duyệt vào <a href="https://sheets.new" target="_blank" rel="noopener"><strong>https://sheets.new</strong></a> (đăng nhập bằng Gmail của bạn) và đặt tên file là: <strong>Lời chúc tốt nghiệp - Thu Hiền</strong>.</li>
+        <li>Trên thanh menu Google Sheet, chọn <strong>Tiện ích mở rộng (Extensions)</strong> → <strong>Apps Script</strong>.</li>
+        <li>Xóa hết dòng chữ mẫu đang có. Mở file <code>Code.gs</code> trong thư mục <code>e:\GRAD\</code>, copy toàn bộ dán vào Apps Script rồi bấm <strong>Lưu (Ctrl + S)</strong>.</li>
+        <li>Bấm nút xanh <strong>Triển khai (Deploy)</strong> ở góc trên bên phải → chọn <strong>Tùy chọn triển khai mới (New deployment)</strong>.</li>
+        <li>Bấm biểu tượng bánh răng ⚙️ cạnh chữ <em>Chọn loại</em> → chọn <strong>Ứng dụng web (Web app)</strong> và thiết lập:
+          <ul>
+            <li><strong>Thực thi dưới dạng (Execute as):</strong> Tôi (Me)</li>
+            <li><strong>Người có quyền truy cập (Who has access):</strong> Bất kỳ ai (Anyone)</li>
+          </ul>
+        </li>
+        <li>Bấm <strong>Triển khai (Deploy)</strong>. Nếu Google hỏi xác minh, chọn <strong>Nâng cao (Advanced)</strong> → <strong>Đi tới dự án...</strong> → <strong>Cho phép (Allow)</strong>.</li>
+        <li>Copy đường link <strong>Web app URL</strong> (dạng <code>https://script.google.com/macros/s/.../exec</code>).</li>
+        <li>Mở file <code>config.js</code> trong <code>e:\GRAD\</code>, dán link vào dòng <code>API_URL</code>:
+          <pre><code>API_URL: "https://script.google.com/macros/s/MA_CUA_BAN/exec",</code></pre>
+        </li>
+        <li>Lưu file <code>config.js</code> lại rồi đẩy lên GitHub (xem Phần 5 bên dưới).</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="step-badge">2</span> Xem lời chúc &amp; danh sách khách xác nhận tham dự ở đâu?</h2>
+      <p>Mở lại đúng file Google Sheet <strong>Lời chúc tốt nghiệp - Thu Hiền</strong> trong <strong>Google Drive</strong> (hoặc mở bằng ứng dụng <em>Google Trang tính</em> trên điện thoại để xem mọi lúc).</p>
+      <p>Mỗi khi có khách bấm gửi trên thiệp, tab <code>Wishes</code> sẽ tự thêm một dòng mới với đầy đủ <strong>7 cột thông tin</strong>:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Cột</th>
+            <th>Nội dung lưu lại</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Thời gian</td><td>Ngày giờ khách gửi lời chúc</td></tr>
+          <tr><td>2. Tên người gửi</td><td>Tên khách tự điền (mặc định điền sẵn từ tên trên link mời)</td></tr>
+          <tr><td>3. Mối quan hệ</td><td>Bạn đại học, Bạn thân, Gia đình, Anh/Chị/Em, Thầy/Cô...</td></tr>
+          <tr><td>4. Xác nhận tham dự</td><td><em>Chắc chắn đến chung vui</em> / <em>Sẽ cố gắng sắp xếp</em> / <em>Gửi lời chúc từ xa</em></td></tr>
+          <tr><td>5. Biểu tượng</td><td>Icon khách chọn (🎓, 🌻, 💙, ✨, 💐, 🎉)</td></tr>
+          <tr><td>6. Lời chúc</td><td>Toàn bộ nội dung lời chúc dành cho Thu Hiền</td></tr>
+          <tr><td>7. Khách được mời (URL)</td><td>Tên khách bạn đã đặt trong đường link mời</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        🔒 Vì sổ lời chúc công khai đã được ẩn trên web, <strong>chỉ mình bạn xem được toàn bộ lời chúc và danh sách xác nhận tham dự</strong> trong Google Sheet này.
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="step-badge">3</span> Cách tạo link mời riêng cho từng người &amp; đúng vai vế</h2>
+      <ol>
+        <li>Mở trang công cụ: <a href="https://thuhien2005.github.io/tao-link-moi.html" target="_blank" rel="noopener"><strong>https://thuhien2005.github.io/tao-link-moi.html</strong></a> (có thể mở ngay trên điện thoại).</li>
+        <li>Chọn đúng <strong>phiên bản xưng hô</strong> phù hợp với người sắp mời:
+          <table>
+            <thead>
+              <tr>
+                <th>Phiên bản</th>
+                <th>Mã trên link</th>
+                <th>Cách xưng hô trên thiệp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>💙 Bạn bè</td><td><code>type=banbe</code></td><td>Xưng <strong>Hiền</strong> – gọi <strong>bạn</strong> (vui tươi, dễ thương)</td></tr>
+              <tr><td>🎓 Anh</td><td><code>type=anh</code></td><td>Xưng <strong>em / em Hiền</strong> – gọi <strong>anh</strong></td></tr>
+              <tr><td>💐 Chị</td><td><code>type=chi</code></td><td>Xưng <strong>em / em Hiền</strong> – gọi <strong>chị</strong></td></tr>
+              <tr><td>✨ Em</td><td><code>type=em</code></td><td>Xưng <strong>chị / chị Hiền</strong> – gọi <strong>em</strong></td></tr>
+              <tr><td>💛 Gia đình</td><td><code>type=giadinh</code></td><td>Xưng <strong>con</strong> – kính gửi <strong>gia đình / cả nhà</strong></td></tr>
+            </tbody>
+          </table>
+        </li>
+        <li>Nhập danh sách tên khách mời vào ô văn bản (mỗi dòng 1 tên, gõ tiếng Việt có dấu bình thường).</li>
+        <li>Bấm <strong>Tạo danh sách link mời ✦</strong>. Với mỗi người sẽ có 3 nút tiện lợi:
+          <ul>
+            <li><strong>Mở xem thử ↗:</strong> Mở ngay tấm thiệp của người đó để kiểm tra.</li>
+            <li><strong>Copy link:</strong> Chỉ sao chép đường link cá nhân.</li>
+            <li><strong>Copy tin nhắn mời:</strong> Sao chép sẵn lời mời lịch sự đúng vai vế kèm link để dán gửi thẳng Zalo / Messenger.</li>
+          </ul>
+        </li>
+      </ol>
+      <p><strong>Ví dụ link mời Mẹ:</strong> <code>https://thuhien2005.github.io/?to=M%E1%BA%B9&amp;type=giadinh</code></p>
+    </section>
+
+    <section>
+      <h2><span class="step-badge">4</span> Cách thêm nhiều ảnh thật của Hiền vào Album</h2>
+      <ol>
+        <li>Chép tất cả ảnh muốn đăng vào thư mục <code>e:\GRAD\images\</code> (nên đặt tên không dấu cho gọn, ví dụ: <code>pre1.jpg</code>, <code>pre2.jpg</code>, <code>dihoc1.jpg</code>...).</li>
+        <li>Mở file <code>config.js</code> trong <code>e:\GRAD\</code> và kéo xuống mục <code>PHOTOS: [...]</code>.</li>
+        <li>Điền đường dẫn ảnh vào dòng <code>src</code> của từng mục, ví dụ:
+          <pre><code>{
+  id: "pre-1",
+  stage: "pre",
+  src: "images/pre1.jpg",
+  title: "Nắng nhẹ sân trường",
+  caption: "Buổi chụp Pre-Graduation đầu tiên dưới nắng chiều.",
+  date: "Tháng 11, 2026",
+  aspect: "portrait",
+  palette: "sky"
+},</code></pre>
+        </li>
+        <li>Có 4 giai đoạn (<code>stage</code>) để phân nhóm ảnh: <code>"pre"</code> (Pre-Graduation), <code>"campus"</code> (Ngày đi học), <code>"memories"</code> (Kỷ niệm thanh xuân), và <code>"graduation"</code> (Lễ tốt nghiệp). Bạn có thể copy thêm bao nhiêu khối ảnh tùy thích!</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="step-badge">5</span> Cập nhật lên website sau mỗi lần thêm ảnh hoặc chỉnh sửa</h2>
+      <p>Sau khi thêm ảnh vào <code>images/</code> hoặc sửa file <code>config.js</code>, mở Terminal (PowerShell) tại thư mục <code>e:\GRAD</code> và chạy 3 lệnh sau:</p>
+      <pre><code>git add .
+git commit -m "Cap nhat anh va noi dung"
+git push</code></pre>
+      <p>Đợi khoảng 30 – 60 giây rồi tải lại <strong>https://thuhien2005.github.io/</strong> là toàn bộ thay đổi đã lên mạng!</p>
+    </section>
+
+    <footer class="doc-footer">
+      Chúc Trần Thị Thu Hiền có một Lễ Tốt Nghiệp thật rực rỡ và đáng nhớ vào 16:00 ngày 27/12/2026 tại UTH! 🎓🌻
+    </footer>
+  </article>
+</body>
+</html>

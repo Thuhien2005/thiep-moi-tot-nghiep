@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sắp Xếp Thứ Tự Ảnh Album | Thu Hiền</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { padding: 24px 16px 60px; }
+    .org-wrap { max-width: 1120px; margin: 0 auto; }
+    .org-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 20px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--sky-200);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+    .org-bar h1 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--ink-900);
+      line-height: 1.1;
+    }
+    .org-bar p { margin: 0; font-size: 13.5px; color: var(--ink-500); }
+    .org-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .org-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .org-item {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px;
+      border: 1.5px solid var(--sky-200);
+      box-shadow: var(--shadow-sm);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .org-item.is-cover {
+      border-color: #E2B33C;
+      box-shadow: 0 0 0 3px rgba(246, 211, 101, 0.35), var(--shadow-sm);
+    }
+    .org-item.dragging { opacity: 0.45; transform: scale(0.97); }
+    .org-item.drag-over { border-color: #275E91; transform: translateY(-3px); }
+    .org-thumb {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--sky-50);
+      margin-bottom: 8px;
+    }
+    .org-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .org-idx {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(20, 42, 68, 0.82);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .org-cover-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FCE694;
+      color: #6B4A09;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .org-file {
+      font-size: 11px;
+      color: var(--ink-400);
+      text-align: center;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .org-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .org-btn {
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--sky-200);
+      background: #F7FBFF;
+      color: var(--ink-900);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .org-btn:hover { background: var(--butter-100); border-color: var(--butter-300); }
+    .org-btn.del:hover { background: #FEE2E2; border-color: #FCA5A5; color: #B91C1C; }
+    .org-output-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: var(--butter-50);
+      border: 1px solid var(--border-warm);
+    }
+    .org-output-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink-900); }
+    .org-output-box p { margin: 0 0 10px; font-size: 13px; color: var(--ink-700); }
+    .org-code {
+      width: 100%;
+      height: 150px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--sky-200);
+      background: #FFFFFF;
+      color: var(--ink-900);
+    }
+  </style>
+</head>
+<body>
+  <div class="org-wrap">
+    <div class="org-bar">
+      <div>
+        <h1>Sắp xếp thứ tự ảnh Album</h1>
+        <p>Kéo thả ảnh hoặc bấm ◀ ▶ để đổi vị trí. Bấm ⭐ để chọn làm <strong>ảnh bìa</strong> của chặng đó!</p>
+      </div>
+      <div class="org-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Xem thiệp</a>
+        <button type="button" id="copyPhotosBtn" class="btn btn-primary btn-sm">📋 Copy thứ tự mới</button>
+      </div>
+    </div>
+
+    <div id="orgTabs" class="org-tabs"></div>
+    <div id="orgGrid" class="org-grid"></div>
+
+    <div class="org-output-box">
+      <h3>Cách áp dụng thứ tự mới sau khi sắp xếp xong:</h3>
+      <p>1. Bấm nút <strong>📋 Copy thứ tự mới</strong> ở góc trên.<br>2. Mở file <code>config.js</code>, thay thế đoạn <code>PHOTOS: [...]</code> bằng đoạn vừa copy (hoặc dán đoạn đó vào khung chat cho mình lưu &amp; đẩy lên GitHub giúp bạn luôn!).</p>
+      <textarea id="orgCode" class="org-code" readonly></textarea>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script>
+    const CFG = window.GRAD_CONFIG || {};
+    const stages = (CFG.GALLERY_STAGES || []).filter((s) => s.id !== 'all' && s.id !== 'guest');
+    let photos = JSON.parse(JSON.stringify(CFG.PHOTOS || []));
+    let activeStage = stages[0] ? stages[0].id : 'honors';
+    let dragSrcGlobalIdx = null;
+
+    const tabsEl = document.getElementById('orgTabs');
+    const gridEl = document.getElementById('orgGrid');
+    const codeEl = document.getElementById('orgCode');
+    const copyBtn = document.getElementById('copyPhotosBtn');
+    const toast = document.getElementById('toast');
+
+    gridEl.addEventListener('error', (event) => {
+      if (!(event.target instanceof HTMLImageElement)) return;
+      const label = document.createElement('span');
+      label.className = 'missing-photo';
+      label.textContent = 'Ảnh chưa có';
+      event.target.replaceWith(label);
+    }, true);
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function updateCode() {
+      codeEl.value = '  PHOTOS: ' + JSON.stringify(photos, null, 2) + ',';
+    }
+
+    function getStageIndices(stageId) {
+      const idxs = [];
+      photos.forEach((p, i) => { if (p.stage === stageId) idxs.push(i); });
+      return idxs;
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = stages.map((st) => {
+        const cnt = getStageIndices(st.id).length;
+        return `<button type="button" class="stage-tab${st.id === activeStage ? ' active' : ''}" data-st="${st.id}"><span>${st.label}</span><span class="tab-count">${cnt}</span></button>`;
+      }).join('');
+    }
+
+    function renderGrid() {
+      const idxs = getStageIndices(activeStage);
+      gridEl.innerHTML = idxs.map((gIdx, pos) => {
+        const p = photos[gIdx];
+        const isCover = pos === 0;
+        const shortFile = (p.src || '').split('/').pop();
+        return `
+          <div class="org-item${isCover ? ' is-cover' : ''}" draggable="true" data-gidx="${gIdx}" data-pos="${pos}">
+            <div class="org-thumb">
+              <img src="${encodeURI(p.src || '')}" alt="">
+              <span class="org-idx">#${pos + 1}</span>
+              ${isCover ? '<span class="org-cover-tag">⭐ Ảnh bìa</span>' : ''}
+            </div>
+            <div class="org-file" title="${shortFile}">${shortFile} (${p.aspect === 'landscape' ? 'Ngang' : 'Dọc'})</div>
+            <div class="org-controls">
+              <button type="button" class="org-btn" data-act="left" title="Dịch sang trái">◀</button>
+              <button type="button" class="org-btn" data-act="right" title="Dịch sang phải">▶</button>
+              <button type="button" class="org-btn" data-act="cover" title="Đặt làm ảnh bìa (#1)">⭐</button>
+              <button type="button" class="org-btn del" data-act="del" title="Xóa khỏi album">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateCode();
+    }
+
+    function moveWithinStage(pos, newPos) {
+      const idxs = getStageIndices(activeStage);
+      if (newPos < 0 || newPos >= idxs.length || pos === newPos) return;
+      const stageItems = idxs.map((i) => photos[i]);
+      const [moved] = stageItems.splice(pos, 1);
+      stageItems.splice(newPos, 0, moved);
+      idxs.forEach((gIdx, k) => { photos[gIdx] = stageItems[k]; });
+      renderTabs();
+      renderGrid();
+    }
+
+    tabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-st]');
+      if (!btn) return;
+      activeStage = btn.dataset.st;
+      renderTabs();
+      renderGrid();
+    });
+
+    gridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const card = btn.closest('.org-item');
+      const pos = Number(card.dataset.pos);
+      const gIdx = Number(card.dataset.gidx);
+      const act = btn.dataset.act;
+      if (act === 'left') moveWithinStage(pos, pos - 1);
+      if (act === 'right') moveWithinStage(pos, pos + 1);
+      if (act === 'cover') { moveWithinStage(pos, 0); showToast('Đã đặt làm ảnh bìa! ⭐'); }
+      if (act === 'del') {
+        photos.splice(gIdx, 1);
+        renderTabs();
+        renderGrid();
+        showToast('Đã bỏ ảnh khỏi danh sách');
+      }
+    });
+
+    gridEl.addEventListener('dragstart', (e) => {
+      const card = e.target.closest('.org-item');
+      if (!card) return;
+      dragSrcGlobalIdx = Number(card.dataset.pos);
+      card.classList.add('dragging');
+    });
+    gridEl.addEventListener('dragend', (e) => {
+      const card = e.target.closest('.org-item');
+      if (card) card.classList.remove('dragging');
+      gridEl.querySelectorAll('.drag-over').forEach((el) => el.classList.remove('drag-over'));
+    });
+    gridEl.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      const card = e.target.closest('.org-item');
+      if (card) card.classList.add('drag-over');
+    });
+    gridEl.addEventListener('dragleave', (e) => {
+      const card = e.target.closest('.org-item');
+      if (card) card.classList.remove('drag-over');
+    });
+    gridEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const card = e.target.closest('.org-item');
+      if (!card || dragSrcGlobalIdx === null) return;
+      const targetPos = Number(card.dataset.pos);
+      moveWithinStage(dragSrcGlobalIdx, targetPos);
+      dragSrcGlobalIdx = null;
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      updateCode();
+      try {
+        await navigator.clipboard.writeText(codeEl.value);
+      } catch {
+        codeEl.select();
+        document.execCommand('copy');
+      }
+      showToast('Đã copy thứ tự ảnh mới! 📋');
+    });
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
